@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For You 💌</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <style>
+    :root { color-scheme: light; }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      background: radial-gradient(circle at top, #ffd1dc 0, #fdf1ff 40%, #f5e7ff 70%, #fbd0ff 100%) !important;
+    }
+
+    body {
+      font-family: system-ui, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px 10px;
+      color: #3b1f2b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        background: radial-gradient(circle at top, #ffd1dc 0, #fdf1ff 40%, #f5e7ff 70%, #fbd0ff 100%) !important;
+      }
+      .card { background: rgba(255,255,255,0.96) !important; }
+    }
+
+    .hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .heart {
+      position: absolute; width: 18px; height: 18px; background: #ff6b81;
+      transform: rotate(45deg); opacity: 0.4; animation: float 10s linear infinite;
+    }
+    .heart::before, .heart::after {
+      content: ""; position: absolute; width: 18px; height: 18px;
+      background: #ff6b81; border-radius: 50%;
+    }
+    .heart::before { top: -9px; left: 0; }
+    .heart::after { left: -9px; top: 0; }
+
+    @keyframes float {
+      0% { transform: translateY(100vh) rotate(45deg) scale(0.7); opacity: 0.1; }
+      50% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) rotate(45deg) scale(1.1); opacity: 0; }
+    }
+
+    .page-wrap { max-width: 420px; width: 100%; z-index: 1; display: flex; flex-direction: column; gap: 18px; }
+
+    .card {
+      padding: 24px; background: rgba(255,255,255,0.9);
+      border-radius: 24px; box-shadow: 0 18px 45px rgba(0,0,0,.08);
+      text-align: center; backdrop-filter: blur(10px);
+    }
+
+    .tag { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(255,182,193,.4); color: #b33951; margin-bottom: 10px; }
+    .title { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .subtitle { font-size: 13px; color: #7a4a5a; margin-bottom: 18px; }
+
+    .btn {
+      border: none; cursor: pointer; padding: 10px 18px; margin-top: 10px;
+      border-radius: 999px; background: linear-gradient(135deg,#ff7aa2,#ff5e73);
+      color: white; font-size: 14px; font-weight: 600;
+      box-shadow: 0 10px 20px rgba(255,90,120,.35);
+    }
+
+    .message { display: none; text-align: left; margin-top: 10px; font-size: 14px; color: #4a2834; line-height: 1.5; }
+
+    .message-line { margin-bottom: 8px; }
+    .name { font-weight: 700; margin-top: 14px; text-align: right; color: #b33951; }
+    .footer-note { font-size: 11px; text-align: right; color: #9b6074; margin-top: 6px; }
+
+    .second-card { display: none; opacity: 0; transform: translateY(10px); animation: fadeInUp .6s forwards; }
+    .second-title { font-size: 22px; font-weight: 800; color: #b33951; margin-bottom: 10px; }
+    .second-text { font-size: 14px; color: #6f3a4a; line-height: 1.6; white-space: pre-line; }
+
+    @keyframes fadeInUp { from {opacity: 0; transform: translateY(6px);} to {opacity: 1; transform: translateY(0);} }
+  </style>
+</head>
+<body>
+
+<!-- Hidden Music -->
+<audio id="bg-music" preload="auto">
+  <source src="https://drive.google.com/uc?export=download&id=1_TEZbF1ivPQn-g7101WzkNJpDwkAcMyP" type="audio/mpeg" />
+</audio>
+
+<div class="hearts" id="hearts-container"></div>
+
+<div class="page-wrap">
+  <div class="card" id="first-card">
+    <div class="tag">Happy Birthday 🎂</div>
+    <div class="title">A tiny corner of the internet just for you</div>
+    <div class="subtitle">Tap below — something is waiting for you 💗</div>
+
+    <button class="btn" id="reveal-btn">Reveal your birthday wish 💌</button>
+
+    <div class="message" id="message-box">
+      <p class="message-line">Heloo👋🏻,Happy Birthday Goluu Moluu 😁</p>
+      <p class="message-line">We’re the same age now, but I’m still bigger than you – not in age, just in height 😅. And still, somehow, you’re the one who makes me feel small in front of your smile.</p>
+      <p class="message-line">I hope you never forget how beautiful and how cute you are. For me, you are the most beautiful girl in any room, and you’ll always be the best in my eyes.</p>
+      <p class="message-line">You have this way of making even normal, boring days feel softer and brighter just by being you. Even when we can’t meet, just knowing you’re there changes everything for me.</p>
+      <p class="message-line">Life gets heavy, and you get busy — but never forget how talented you are, how kind your heart is, and how proud I am to be the one quietly cheering for you.</p>
+      <p class="message-line">This year, I hope you get calm mornings, loud laughs, finished sketches, and courage to follow the dreams your heart whispers about.</p>
+      <p class="message-line">Thank you for being you, for existing in my life, and for letting me be a small part of yours. For me, that’s already more than enough. 🫶</p>
+      <p class="message-line">And remember, always be happy, keep smiling, and always remember that I love you. Always. 🤍</p>
+
+      <div class="name">– from the boy who’s always on your side</div>
+      <div class="footer-note">(This page is only ours.)</div>
+    </div>
+  </div>
+
+  <div class="card second-card" id="second-card">
+    <div class="tag">One last thing 💫</div>
+    <div class="second-title">For my cutiee piee</div>
+    <div class="second-text">
+Wishing you a very happy birthday 😊
+Hope you liked this 😁
+I Love Youu soo soo much wardaa 😊
+    </div>
+  </div>
+</div>
+
+<script>
+  const heartsContainer = document.getElementById("hearts-container");
+  const revealBtn = document.getElementById("reveal-btn");
+  const messageBox = document.getElementById("message-box");
+  const secondCard = document.getElementById("second-card");
+  const bgMusic = document.getElementById("bg-music");
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    const size = Math.random() * 14 + 10;
+    heart.style.width = `${size}px`;
+    heart.style.height = `${size}px`;
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = Math.random() * 6 + 8 + "s";
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 16000);
+  }
+
+  for (let i = 0; i < 20; i++) createHeart();
+  setInterval(createHeart, 900);
+
+  revealBtn.addEventListener("click", () => {
+    messageBox.style.display = "block";
+    revealBtn.style.display = "none";
+
+    // Try auto play
+    bgMusic.volume = 1;
+    bgMusic.play().catch(()=>{});
+
+    setTimeout(() => {
+      secondCard.style.display = "block";
+      secondCard.scrollIntoView({behavior:"smooth"});
+    }, 10000);
+  });
+</script>
+</body>
+</html>
